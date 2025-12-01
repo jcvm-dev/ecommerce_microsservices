@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Microserviços</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>🛒 TechStore</h1>
+            </div>
+            <nav class="nav">
+                <button onclick="showSection('products')" class="nav-btn active">Produtos</button>
+                <button onclick="showSection('cart')" class="nav-btn">Carrinho</button>
+                <button onclick="showSection('auth')" class="nav-btn">Conta</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Products Section -->
+            <section id="products" class="section active">
+                <h2>Catálogo de Produtos</h2>
+                <div id="products-list" class="products-grid">
+                    <!-- Produtos serão carregados aqui -->
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <section id="cart" class="section">
+                <h2>Carrinho de Compras</h2>
+                <div id="cart-items" class="cart-items">
+                    <!-- Itens do carrinho serão carregados aqui -->
+                </div>
+                <div class="cart-summary">
+                    <p>Total: R$ <span id="cart-total">0.00</span></p>
+                    <button onclick="checkout()" class="btn btn-primary">Finalizar Compra</button>
+                </div>
+            </section>
+
+            <!-- Auth Section -->
+            <section id="auth" class="section">
+                <h2>Autenticação</h2>
+                <div id="auth-content">
+                    <!-- Conteúdo de autenticação será carregado aqui -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 E-commerce Microserviços. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
