@@ -2,7 +2,7 @@
 
 Este projeto demonstra uma **Arquitetura de Microserviços escalável** para uma plataforma de e-commerce, implementada com uma combinação de tecnologias modernas, incluindo **Python**, **GoLang** e **Docker Compose**.
 
-## 🚀 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 | Categoria | Tecnologia | Uso |
 | :--- | :--- | :--- |
@@ -12,7 +12,7 @@ Este projeto demonstra uma **Arquitetura de Microserviços escalável** para uma
 | **Cache** | Redis | Cache de alta velocidade para o serviço de Carrinho. |
 | **Frontend** | HTML/CSS/JavaScript (Mock) | Interface de usuário para interação com os microserviços. |
 
-## 🏗️ Arquitetura de Microserviços
+## Arquitetura de Microserviços
 
 A solução é dividida nos seguintes microserviços, cada um com responsabilidade única:
 
@@ -24,14 +24,14 @@ A solução é dividida nos seguintes microserviços, cada um com responsabilida
 | **Cart Service** | Python (FastAPI) | 8003 | Gerenciamento do carrinho de compras (usa Redis). |
 | **Frontend** | Nginx | 3000 | Interface de usuário. |
 
-## ✨ Destaques da Implementação
+## Destaques da Implementação
 
 *   **Arquitetura de Microserviços:** Separação clara de responsabilidades entre os serviços.
 *   **Cache com Redis:** O `Cart Service` utiliza o Redis para armazenar o estado do carrinho, garantindo performance.
 *   **Orquestração Docker:** Facilidade de deploy e gerenciamento de toda a stack com um único comando.
 *   **Testes Automatizados:** Inclusão de exemplos de testes unitários para os serviços em Python e GoLang.
 
-## ⚙️ Como Executar o Projeto
+## Como Executar o Projeto
 
 ### Pré-requisitos
 
@@ -89,7 +89,7 @@ Para parar e remover todos os contêineres, redes e volumes (exceto `postgres_da
 docker-compose down
 ```
 
-## 📂 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 ecommerce_microservices/
