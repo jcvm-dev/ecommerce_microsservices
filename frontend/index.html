@@ -3,60 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-commerce Microserviços</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>TechStore</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
             <div class="logo">
-                <h1>🛒 TechStore</h1>
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#6366f1"/>
+                    <path d="M8 10h16M8 16h10M8 22h13" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span>TechStore</span>
             </div>
             <nav class="nav">
-                <button onclick="showSection('products')" class="nav-btn active">Produtos</button>
-                <button onclick="showSection('cart')" class="nav-btn">Carrinho</button>
-                <button onclick="showSection('auth')" class="nav-btn">Conta</button>
+                <button class="nav-btn active" data-section="products">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    Produtos
+                </button>
+                <button class="nav-btn" data-section="orders">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                    Pedidos
+                </button>
+                <button class="nav-btn" data-section="auth">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span id="nav-auth-label">Conta</span>
+                </button>
             </nav>
-        </header>
+            <button class="cart-btn" id="cart-btn" onclick="showSection('cart')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+            </button>
+        </div>
+    </header>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Products Section -->
-            <section id="products" class="section active">
-                <h2>Catálogo de Produtos</h2>
-                <div id="products-list" class="products-grid">
-                    <!-- Produtos serão carregados aqui -->
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Products Section -->
+        <section id="products" class="section active">
+            <div class="section-header">
+                <div>
+                    <h2>Catálogo de Produtos</h2>
+                    <p class="section-subtitle">Encontre os melhores produtos tech</p>
                 </div>
-            </section>
+                <button class="btn btn-outline" onclick="loadProducts()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                    Atualizar
+                </button>
+            </div>
+            <div id="products-list" class="products-grid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </section>
 
-            <!-- Cart Section -->
-            <section id="cart" class="section">
-                <h2>Carrinho de Compras</h2>
-                <div id="cart-items" class="cart-items">
-                    <!-- Itens do carrinho serão carregados aqui -->
+        <!-- Cart Section -->
+        <section id="cart" class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Carrinho de Compras</h2>
+                    <p class="section-subtitle" id="cart-count-label">Nenhum item adicionado</p>
                 </div>
-                <div class="cart-summary">
-                    <p>Total: R$ <span id="cart-total">0.00</span></p>
-                    <button onclick="checkout()" class="btn btn-primary">Finalizar Compra</button>
+                <button class="btn btn-outline btn-danger-outline" onclick="clearCart()" id="clear-cart-btn" style="display:none">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                    Limpar
+                </button>
+            </div>
+            <div class="cart-layout">
+                <div id="cart-items" class="cart-items-list"></div>
+                <div class="cart-sidebar">
+                    <div class="cart-summary-card">
+                        <h3>Resumo do Pedido</h3>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Frete</span>
+                            <span class="text-success">Grátis</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row summary-total">
+                            <span>Total</span>
+                            <span id="cart-total">R$ 0,00</span>
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="checkout()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            Finalizar Compra
+                        </button>
+                        <button class="btn btn-ghost btn-full" onclick="showSection('products')">
+                            Continuar Comprando
+                        </button>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Auth Section -->
-            <section id="auth" class="section">
-                <h2>Autenticação</h2>
-                <div id="auth-content">
-                    <!-- Conteúdo de autenticação será carregado aqui -->
+        <!-- Orders Section -->
+        <section id="orders" class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Meus Pedidos</h2>
+                    <p class="section-subtitle">Histórico de compras</p>
                 </div>
-            </section>
-        </main>
+            </div>
+            <div id="orders-list" class="orders-list">
+                <div class="empty-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                    <p>Nenhum pedido realizado ainda</p>
+                    <button class="btn btn-primary" onclick="showSection('products')">Ver Produtos</button>
+                </div>
+            </div>
+        </section>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>&copy; 2025 E-commerce Microserviços. Todos os direitos reservados.</p>
-        </footer>
-    </div>
+        <!-- Auth Section -->
+        <section id="auth" class="section">
+            <div class="auth-wrapper">
+                <div id="auth-content"></div>
+            </div>
+        </section>
 
-    <script src="app.js"></script>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="logo-sm">TechStore</span>
+            <p>&copy; 2025 TechStore Microserviços. Todos os direitos reservados.</p>
+            <div class="footer-services">
+                <span class="service-dot" id="dot-products" title="Product Service"></span>
+                <span class="service-dot" id="dot-orders" title="Order Service"></span>
+                <span class="service-dot" id="dot-auth" title="Auth Service"></span>
+                <span class="service-dot" id="dot-cart" title="Cart Service"></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
 </body>
 </html>
