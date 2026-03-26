@@ -3,22 +3,28 @@ from contextlib import asynccontextmanager
 from app.db.init_db import init_db
 from app.api.v1.api import api_router
 import asyncpg
+import asyncio
 from app.core.config import settings
+
+
+async def wait_for_db(retries: int = 10, delay: float = 3.0):
+    url = settings.DATABASE_URL.replace("+asyncpg", "")
+    for attempt in range(1, retries + 1):
+        try:
+            conn = await asyncpg.connect(url)
+            await conn.close()
+            print("✅ Database connection successful")
+            return
+        except Exception as e:
+            print(f"⏳ DB not ready (attempt {attempt}/{retries}): {e}")
+            if attempt < retries:
+                await asyncio.sleep(delay)
+    raise RuntimeError("Could not connect to database after multiple retries")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Tentar conectar ao banco antes de inicializar
-    try:
-        # Testar conexão básica
-        conn = await asyncpg.connect(settings.DATABASE_URL.replace("+asyncpg", ""))
-        await conn.close()
-        print("✅ Database connection successful")
-    except Exception as e:
-        print(f"❌ Database connection failed: {e}")
-        raise
-
-    # Inicializar banco
+    await wait_for_db()
     await init_db()
     yield
 

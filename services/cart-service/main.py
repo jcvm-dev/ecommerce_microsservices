@@ -1,14 +1,26 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
+import os
 import redis
 import json
 
 app = FastAPI()
 
-# Conexão com o Redis (será configurado via Docker Compose)
-# Usamos 'redis' como hostname, que será resolvido pelo Docker
-r = redis.Redis(host='redis', port=6379, db=0)
+REDIS_HOST = os.getenv("REDIS_HOST", "redis")
+REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+
+r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, db=0)
+
+
+@app.get("/health")
+def health():
+    try:
+        r.ping()
+        redis_status = "connected"
+    except Exception:
+        redis_status = "unavailable"
+    return {"status": "healthy", "service": "cart-service", "redis": redis_status}
 
 class CartItem(BaseModel):
     product_id: str

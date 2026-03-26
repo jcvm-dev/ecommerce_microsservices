@@ -1,6 +1,7 @@
 fastapi
 uvicorn[standard]
 pydantic
+pydantic-settings
 sqlalchemy
 asyncpg
 python-dotenv
@@ -10,3 +11,6 @@ email-validator
 python-multipart
 bcrypt==3.2.2
 passlib[bcrypt]==1.7.4
+httpx
+pytest
+pytest-asyncio
